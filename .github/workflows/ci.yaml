@@ -54,7 +54,7 @@ jobs:
           persist-credentials: false
 
       - name: Preparing Container
-        uses: pkgforge-dev/anylinux-setup-action@ba7321e11074f9e387a0634e653d09b115d576cd # v6
+        uses: pkgforge-dev/anylinux-setup-action@f5b60254d641dcb369ced55a0cd2761e29ec732f # v7
 
       - name: Cache dependencies
         id: cache-ghostty
