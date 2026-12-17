@@ -8,13 +8,14 @@ PUB_KEY="RWQlAjJC23149WL2sEpT/l0QKy7hMIFhYdQOFy0Z7z7PbneUgvlsnYcV"
 
 rm -rf AppDir dist ghostty-*
 
+# Upstream's GTK runtime requires the system freetype, zlib and libpng
+# libraries (GTK itself links them) and fails configure if they are
+# disabled with -fno-sys. Let the GTK defaults use the system copies;
+# quick-sharun bundles them into the AppDir with the rest of GTK.
 BUILD_ARGS="
 	-Dcpu=baseline \
 	-Doptimize=ReleaseFast \
 	-Dpie=true \
-    -fno-sys=freetype \
-    -fno-sys=zlib \
-    -fno-sys=libpng \
     -Dgtk-wayland=true \
     -Dgtk-x11=true \
     -Demit-docs=false \
